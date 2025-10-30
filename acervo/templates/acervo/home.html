@@ -1,0 +1,16 @@
+{% extends 'acervo/base.html' %}
+{% block title %}Biblioteca — Início{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="card hero-card">
+    <h1>Biblioteca</h1>
+    <p>Organize e gerencie seu acervo de livros, revistas e mídias digitais</p>
+    <div class="actions">
+      <a href="{% url 'itens' %}" class="btn btn-primary">Ver Acervo</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

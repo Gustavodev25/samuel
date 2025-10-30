@@ -1,0 +1,49 @@
+{% extends 'acervo/base.html' %} {% block title %}Acervo{% endblock %} {% block
+content %}
+<div class="reveal">
+    <h2 class="section-title">Acervo</h2>
+
+    {% if itens %}
+    <div class="cards-grid">
+        {% for i in itens %}
+        <article class="card">
+            <div class="card-head">
+                <span class="badge">
+                    {% if i.isbn %}Livro{% elif i.edicao %}Revista{% else
+                    %}Mídia Digital{% endif %}
+                </span>
+                <span
+                    class="status {% if i.disponivel %}ok{% else %}warn{% endif %}"
+                >
+                    {% if i.disponivel %}Disponível{% else %}Indisponível{%
+                    endif %}
+                </span>
+            </div>
+
+            <h3 class="card-title">{{ i.titulo }}</h3>
+            <p class="muted">{{ i.codigo }} • {{ i.ano }}</p>
+
+            {% if i.autor %}
+            <p class="muted">{{ i.autor }}</p>
+            {% endif %} {% if i.isbn %}
+            <p class="muted">ISBN: {{ i.isbn }}</p>
+            {% endif %} {% if i.edicao %}
+            <p class="muted">Edição nº {{ i.edicao }}</p>
+            {% endif %}
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div
+        class="card"
+        style="max-width: 500px; margin: 2rem auto; text-align: center"
+    >
+        <p class="muted">Nenhum item cadastrado no acervo.</p>
+    </div>
+    {% endif %}
+
+    <div class="actions" style="margin-top: 2rem">
+        <a href="{% url 'home' %}" class="btn btn-outline">Voltar</a>
+    </div>
+</div>
+{% endblock %}

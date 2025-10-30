@@ -1,0 +1,46 @@
+{% extends 'acervo/base.html' %} {% block title %}Novo Empréstimo{% endblock %}
+{% block content %}
+<h2 class="section-title reveal">Novo Empréstimo</h2>
+
+{% if messages %}
+<div class="messages reveal">
+    {% for message in messages %}
+    <div class="message {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="form-container reveal">
+    <form method="post" class="form">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="{{ form.usuario.id_for_label }}">Usuário:</label>
+            {{ form.usuario }} {% if form.usuario.errors %}
+            <div class="error">{{ form.usuario.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.codigo_item.id_for_label }}"
+                >Código do Item:</label
+            >
+            {{ form.codigo_item }}
+            <small class="help-text">{{ form.codigo_item.help_text }}</small>
+            {% if form.codigo_item.errors %}
+            <div class="error">{{ form.codigo_item.errors }}</div>
+            {% endif %}
+        </div>
+
+        {% if form.non_field_errors %}
+        <div class="error">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Emprestar</button>
+            <a href="{% url 'emprestimos' %}" class="btn btn-ghost">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

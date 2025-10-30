@@ -1,0 +1,50 @@
+{% extends 'acervo/base.html' %} {% block title %}Empréstimos{% endblock %} {%
+block content %}
+<h2 class="section-title reveal">Empréstimos</h2>
+
+{% if messages %}
+<div class="messages reveal">
+    {% for message in messages %}
+    <div class="message {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %} {% if emprestimos %}
+<div class="cards-grid reveal">
+    {% for emp in emprestimos %}
+    <article class="card hover-lift">
+        <div class="card-head">
+            <span class="badge">{{ emp.item }}</span>
+            <span
+                class="status {% if emp.em_aberto %}warn{% else %}ok{% endif %}"
+            >
+                {% if emp.em_aberto %}Em aberto{% else %}Devolvido{% endif %}
+            </span>
+        </div>
+
+        <h3 class="card-title">{{ emp.item.titulo }}</h3>
+        <p class="muted">Usuário: {{ emp.usuario.username }}</p>
+        <p><strong>Emprestado em:</strong> {{ emp.criado_em|date:"d/m/Y" }}</p>
+        <p><strong>Prazo:</strong> {{ emp.prazo|date:"d/m/Y" }}</p>
+
+        {% if emp.devolvido_em %}
+        <p>
+            <strong>Devolvido em:</strong> {{ emp.devolvido_em|date:"d/m/Y" }}
+        </p>
+        {% endif %} {% if emp.dias_em_atraso > 0 %}
+        <p class="muted">
+            <strong>Dias em atraso:</strong> {{ emp.dias_em_atraso }}
+        </p>
+        <p class="muted"><strong>Multa:</strong> R$ {{ emp.calcular_multa }}</p>
+        {% endif %}
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<p class="muted">Nenhum empréstimo registrado.</p>
+{% endif %}
+
+<div class="actions">
+    <a href="{% url 'emprestar' %}" class="btn btn-primary">Novo empréstimo</a>
+    <a href="{% url 'home' %}" class="btn btn-ghost">Voltar</a>
+</div>
+{% endblock %}
