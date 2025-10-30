@@ -3,14 +3,16 @@
 
 {% block content %}
 
-<section class="hero">
-  <div class="card hero-card">
-    <h1>Biblioteca</h1>
-    <p>Organize e gerencie seu acervo de livros, revistas e mídias digitais</p>
-    <div class="actions">
-      <a href="{% url 'itens' %}" class="btn btn-primary">Ver Acervo</a>
+<section class="hero-simple">
+    <div class="hero-wrapper">
+        <h1>Biblioteca</h1>
+        <p>Gerencie seu acervo de livros, revistas e mídias digitais</p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'itens' %}" class="btn-main">Ver Acervo</a>
+            <a href="{% url 'emprestimos' %}" class="btn-secondary">Empréstimos</a>
+        </div>
     </div>
-  </div>
 </section>
 
 {% endblock %}
